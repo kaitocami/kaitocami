@@ -1,7 +1,6 @@
 (() => {
   const root = document.documentElement;
   root.style.setProperty('--ambient-offset', -(Date.now() % 38000) + 'ms');
-  if (document.fonts) root.classList.add('initial-layout');
 
   document.addEventListener('DOMContentLoaded', initializeSite, { once: true });
 })();
@@ -20,14 +19,24 @@ function initializeSite() {
   let pending;
   let animation;
 
-  if (document.fonts) {
-    // All three subsets are used on the product pages, including the ruble sign.
-    Promise.allSettled([document.fonts.load('16px Onest', 'Аa ₽'), document.fonts.ready])
-      .then(() => document.documentElement.classList.remove('initial-layout'));
-  }
+
   let stopPagePlayback = initializeProductPage(main);
   if (!['http:', 'https:'].includes(location.protocol)) return;
   history.scrollRestoration = 'manual';
+
+  // Warm only the HTML for the other menu sections on unrestricted connections.
+  if (!navigator.connection?.saveData && !/2g/.test(navigator.connection?.effectiveType)) {
+    window.addEventListener('load', () => {
+      for (const link of menuLinks) {
+        if (link.hasAttribute('aria-current')) continue;
+        const hint = document.createElement('link');
+        hint.rel = 'prefetch';
+        hint.as = 'document';
+        hint.href = link.href;
+        document.head.append(hint);
+      }
+    }, { once: true });
+  }
 
   function pagePath(url) {
     return url.pathname === directory.pathname ? directory.pathname + 'index.html' : url.pathname;

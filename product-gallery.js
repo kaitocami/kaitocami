@@ -13,7 +13,7 @@ function initializeProductGallery(main, frames) {
     button.type = 'button';
     button.className = 'thumb';
     button.setAttribute('aria-label', 'Фото ' + (index + 1));
-    thumbnail.src = 'images/' + file + '.jpg';
+    thumbnail.src = 'images/' + file + '-thumb.webp';
     thumbnail.alt = '';
     thumbnail.loading = 'lazy';
     button.append(thumbnail);
@@ -100,6 +100,24 @@ function initializeProductPage(main) {
 
   const videos = main.querySelectorAll('video');
   videos.forEach(video => {
+    if (video.dataset.poster) {
+      const reveal = () => {
+        video.poster = video.dataset.poster;
+        delete video.dataset.poster;
+      };
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+          if (entries.some(entry => entry.isIntersecting)) {
+            reveal();
+            observer.disconnect();
+          }
+        }, { rootMargin: '400px' });
+        observer.observe(video);
+        video.addEventListener('play', () => observer.disconnect(), { once: true });
+      } else {
+        reveal();
+      }
+    }
     const player = document.createElement('div');
     player.className = 'inline-player';
     const button = document.createElement('button');

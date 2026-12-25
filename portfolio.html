@@ -30,7 +30,10 @@
       <p>Моя деятельность охватывает видеопроизводство, фотографию, графический дизайн, создание мерча и&nbsp;разработку концепций для&nbsp;брендов. Я&nbsp;не&nbsp;ограничиваю себя рамками одной дисциплины, мой подход строится на&nbsp;создании целостных визуальных решений&nbsp;— от&nbsp;зарождения идеи до&nbsp;её полноценного воплощения.</p>
     </div>
     <section class="portfolio-merch" aria-label="Авторский мерч">
-      <video controls src="video/gif.mp4?v=2" preload="none" poster="video/gif-poster.webp?v=2" playsinline aria-label="Nostalgia"></video>
+      <video controls preload="none" poster="video/gif-poster.webp?v=2" playsinline aria-label="Nostalgia">
+        <source media="(max-width: 800px), (max-height: 540px)" src="video/nostalgia-mobile.mp4" type="video/mp4">
+        <source src="video/nostalgia.mp4" type="video/mp4">
+      </video>
       <img loading="lazy" src="images/arms-deal-07.jpg" alt="Упаковка футболки Arms Deal с наклейками и карточками">
       <a class="buy buy-link" href="merch.html">Авторский мерч</a>
     </section>
@@ -39,7 +42,7 @@
       <li class="catalog-item portfolio-item">
         <a href="mood-video.html">
           <div class="portfolio-cover">
-            <img loading="lazy" decoding="async" src="video/portfolio-mood-poster.webp" alt="" width="360" height="203">
+            <img loading="lazy" decoding="async" src="video/portfolio-mood-poster-thumb.webp" alt="" width="360" height="203">
           </div>
           <h3>mood video</h3>
           <span class="portfolio-play" aria-hidden="true">▶</span>
@@ -48,7 +51,7 @@
       <li class="catalog-item portfolio-item">
         <a href="hostage.html">
           <div class="portfolio-cover">
-            <img loading="lazy" decoding="async" src="video/hostage-poster.webp" alt="" width="360" height="203">
+            <img loading="lazy" decoding="async" src="video/hostage-poster-thumb.webp" alt="" width="360" height="203">
           </div>
           <h3>hostage</h3>
           <span class="portfolio-play" aria-hidden="true">▶</span>
@@ -57,7 +60,7 @@
       <li class="catalog-item portfolio-item">
         <a href="city.html">
           <div class="portfolio-cover">
-            <img loading="lazy" decoding="async" src="video/city-portfolio.png?v=2" alt="" width="360" height="203">
+            <img loading="lazy" decoding="async" src="video/city-portfolio-thumb.webp" alt="" width="360" height="203">
           </div>
           <h3>city</h3>
           <span class="portfolio-play" aria-hidden="true">▶</span>
@@ -66,7 +69,7 @@
       <li class="catalog-item portfolio-item">
         <a href="golf-club.html">
           <div class="portfolio-cover">
-            <img loading="lazy" decoding="async" src="video/golf-club-portfolio.png" alt="" width="360" height="203">
+            <img loading="lazy" decoding="async" src="video/golf-club-portfolio-thumb.webp" alt="" width="360" height="203">
           </div>
           <h3>golf club</h3>
           <span class="portfolio-play" aria-hidden="true">▶</span>
@@ -75,7 +78,7 @@
       <li class="catalog-item portfolio-item">
         <a href="untitled.html">
           <div class="portfolio-cover">
-            <img loading="lazy" decoding="async" src="video/untitled-poster.webp" alt="" width="360" height="203">
+            <img loading="lazy" decoding="async" src="video/untitled-poster-thumb.webp" alt="" width="360" height="203">
           </div>
           <h3>untitled</h3>
           <span class="portfolio-play" aria-hidden="true">▶</span>
@@ -84,7 +87,7 @@
       <li class="catalog-item portfolio-item">
         <a href="nostalgia.html">
           <div class="portfolio-cover">
-            <img loading="lazy" decoding="async" src="video/portfolio-nostalgia-poster.webp" alt="" width="360" height="203">
+            <img loading="lazy" decoding="async" src="video/portfolio-nostalgia-poster-thumb.webp" alt="" width="360" height="203">
           </div>
           <h3>nostalgia</h3>
           <span class="portfolio-play" aria-hidden="true">▶</span>

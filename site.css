@@ -75,8 +75,7 @@ body::before {
 .brand-mark, .brand-motion { display: block; width: var(--brand-size); height: auto; mix-blend-mode: multiply; }
 .brand-motion { position: absolute; inset: 0; margin: auto; pointer-events: none; visibility: hidden; }
 
-.initial-layout .site-frame > main,
-.initial-layout .site-nav > :not(.brand-link) { visibility: hidden; }
+
 
 @media (any-hover: hover) and (any-pointer: fine) {
   :root { --site-cursor: url('images/pixel-hand-cursor.png') 12 1; cursor: var(--site-cursor), auto; }
