@@ -281,7 +281,7 @@ body::before {
   border-radius: 14px;
   background: #edede7;
 }
-.portfolio-merch video { pointer-events: none; }
+
 .portfolio-merch .buy-link {
   margin-top: calc(var(--merch-space) - clamp(12px, 2vw, 24px));
   background: transparent;
@@ -407,7 +407,7 @@ body::before {
                 color var(--hover-time) var(--hover-ease),
                 translate var(--hover-time) var(--hover-ease);
   }
-  .buy:hover { translate: 0 -2px; }
+  .buy:not(.portfolio-merch .buy-link):hover { translate: 0 -2px; }
   .thumb:hover, .size input:not(:checked) + span:hover { border-color: #787a72; }
   .portfolio-item img { transition: scale 550ms var(--hover-ease); }
   .portfolio-item a:hover img { scale: 1.035; }

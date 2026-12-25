@@ -88,7 +88,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .portfolio-player { width: 100%; margin-top: 24px; padding-bottom: 0; }
 .portfolio-player video { aspect-ratio: auto; }
 .portfolio-player-square video { max-width: 76svh; margin-inline: auto; }
-.home-promo video { aspect-ratio: 4 / 3; pointer-events: none; }
+.home-promo video { aspect-ratio: 4 / 3; }
 .promo-credit { margin: 10px 0 0; color: #666; text-align: center; font-size: .9375rem; }
 @media (prefers-reduced-motion: reduce) {
   .logo-ribbon::before { animation: none; }
@@ -98,3 +98,33 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 
 .buy-link { display: grid; place-items: center; padding: 8px 16px; text-decoration: none; }
+
+.inline-player { position: relative; width: 100%; min-width: 0; }
+.start-video {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: clamp(48px, 14vw, 66px);
+  aspect-ratio: 1;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #ffffffb3;
+  background: #fafaf5ed;
+  box-shadow: 0 3px 16px #0002;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.start-video::before {
+  content: "";
+  width: 29%;
+  height: 34%;
+  margin-left: 6%;
+  background: #141414;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .start-video { transition: scale .3s ease, background-color .3s ease; }
+  .start-video:hover { scale: 1.06; background-color: white; }
+}
+.inline-player video:not([controls]) { object-fit: cover; object-position: center; }

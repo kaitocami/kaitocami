@@ -98,28 +98,32 @@ function initializeProductPage(main) {
     });
   }
 
-  const promoVideos = main.querySelectorAll('.promo video, .portfolio-merch video');
-  if (!promoVideos.length) return;
-
-  const stopPlayback = Array.from(promoVideos, video => {
-    const minimumVisible = Number(video.dataset.playThreshold ?? 0.15);
-    const visibility = new IntersectionObserver(entries => {
-      entries.forEach(({ intersectionRatio }) => {
-        if (intersectionRatio < minimumVisible) {
-          video.pause();
-        } else {
-          video.play().catch(() => {
-            // The player controls remain available if the browser blocks playback.
-          });
-        }
+  const videos = main.querySelectorAll('video');
+  videos.forEach(video => {
+    const player = document.createElement('div');
+    player.className = 'inline-player';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'start-video';
+    button.setAttribute('aria-label', 'Воспроизвести видео');
+    video.replaceWith(player);
+    player.append(video, button);
+    video.controls = false;
+    video.addEventListener('play', () => {
+      video.controls = true;
+      button.remove();
+    });
+    video.addEventListener('ended', () => {
+      video.controls = false;
+      video.load();
+      player.append(button);
+    });
+    button.addEventListener('click', () => {
+      video.play().catch(() => {
+        video.controls = true;
+        button.remove();
       });
-    }, { threshold: minimumVisible });
-    visibility.observe(video);
-
-    return () => {
-      visibility.disconnect();
-      video.pause();
-    };
+    });
   });
-  return () => stopPlayback.forEach(stop => stop());
+  return () => videos.forEach(video => video.pause());
 }
