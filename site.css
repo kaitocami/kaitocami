@@ -478,8 +478,8 @@ body::before {
 }
 
 @media (max-width: 800px) and (orientation: portrait) {
-  body:has(.home-first-screen) { --frame-gap: 3px; }
-  body:has(.home-first-screen) .site-frame {
+  body { --frame-gap: 3px; }
+  .site-frame {
     width: calc(100% - 6px);
     --header-top-space: 10px;
   }

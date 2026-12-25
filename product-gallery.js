@@ -98,7 +98,7 @@ function initializeProductPage(main) {
     });
   }
 
-  const promoVideos = main.querySelectorAll('.promo video');
+  const promoVideos = main.querySelectorAll('.promo video, .portfolio-merch video');
   if (!promoVideos.length) return;
 
   const stopPlayback = Array.from(promoVideos, video => {
