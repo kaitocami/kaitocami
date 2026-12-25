@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Футболка Arms Deal — Kaito Cami</title>
+  <link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/onest-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="product.css">
+  <script src="product-gallery.js" defer></script>
+  <script src="site-nav.js"></script>
+  <script src="brand-motion.js" defer></script>
+</head>
+<body id="top">
+  <div class="site-frame">
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Главная навигация">
+      <a class="brand-link" href="https://t.me/warehouseowner" aria-label="Kaito Cami в Telegram"><img class="brand-mark" src="images/logo-green-k.png" width="56" height="56" alt="Kaito Cami"></a>
+      <a href="./">главная</a>
+      <a href="merch.html" aria-current="page">мерч</a>
+      <a href="portfolio.html">портфолио</a>
+    </nav>
+  </header>
+  <main>
+    <div class="product" id="merch">
+    <section class="gallery" aria-label="Фотографии футболки Arms Deal" aria-roledescription="карусель" tabindex="0">
+      <div class="photo-stage">
+        <img id="photo" src="images/arms-deal-01.jpg" alt="Две модели в белых футболках Arms Deal" draggable="false">
+      </div>
+      <div class="gallery-nav">
+        <button class="arrow" type="button" id="previous" aria-label="Предыдущее фото">←</button>
+        <div class="thumbnails" role="group" aria-label="Миниатюры фотографий"></div>
+        <button class="arrow" type="button" id="next" aria-label="Следующее фото">→</button>
+      </div>
+      <p class="sr-only" id="position" aria-live="polite"></p>
+    </section>
+    <section aria-labelledby="title">
+      <h1 id="title">Футболка<br><span>Arms Deal</span></h1>
+      <p class="price">2 590 ₽</p>
+      <form id="order" action="https://t.me/kaitocami">
+        <fieldset>
+          <legend>Размер</legend>
+          <label class="size"><input class="sr-only" type="radio" name="size" value="M" required><span>M</span></label>
+          <label class="size"><input class="sr-only" type="radio" name="size" value="L"><span>L</span></label>
+        </fieldset>
+        <p class="composition">Состав — 100% хлопок.<br>DTF печать.</p>
+        <button class="buy" type="submit">Купить</button>
+        <p class="order-note">Заказ в Telegram</p>
+      </form>
+      <section class="description" aria-labelledby="description">
+        <h2 id="description">Описание</h2>
+        <p>Данная футболка создавалась под&nbsp;наплывом ностальгии по&nbsp;любимым <span class="no-break">видео-играм</span> моего детства. Особенно много времени я&nbsp;провел в&nbsp;серии игр <span class="no-break">Call of Duty</span>, <span class="no-break">а так-же</span> в&nbsp;легендарной <span class="no-break">Counter Strike: Source.</span> Графическая композиция объединяет узнаваемые силуэты игрового арсенала, принт выполнен в&nbsp;стилистике свободного художественного эскиза.</p>
+      </section>
+    </section>
+    </div>
+    <div class="logo-ribbon" aria-hidden="true"></div>
+    <section class="promo" aria-labelledby="promo-title">
+      <h2 id="promo-title">mood video</h2>
+      <video controls loop muted playsinline preload="metadata" width="1920" height="1080" poster="video/arms-deal-poster.jpg" aria-labelledby="promo-title">
+        <source src="video/arms-deal.mp4" type="video/mp4">
+      </video>
+      <p class="promo-credit" lang="en">directed &amp; filmed by kaitocami<span class="credit-divider"> | </span><span class="music-credit">music - prod.rerro</span></p>
+    </section>
+    <script type="application/json" class="gallery-frames">
+      [
+        ["arms-deal-01","Две модели в белых футболках Arms Deal"],
+        ["arms-deal-02","Модель в футболке Arms Deal и зелёной кепке"],
+        ["arms-deal-07","Упаковка Arms Deal с футболкой, наклейками и карточками",false],
+        ["arms-deal-03","Футболка Arms Deal на камуфляжной куртке, вид сверху"],
+        ["arms-deal-04","Чёрный принт Arms Deal на белой ткани крупным планом"],
+        ["arms-deal-05","Бирка на вороте футболки"]
+      ]
+    </script>
+  </main>
+  <footer class="site-footer">
+    <a href="https://t.me/warehouseowner" target="_blank" rel="noopener noreferrer">Telegram</a>
+    <a href="https://www.youtube.com/@kaitocami" target="_blank" rel="noopener noreferrer">YouTube</a>
+    <a href="https://www.instagram.com/kaitocami/" target="_blank" rel="noopener noreferrer">Instagram</a>
+  </footer>
+  </div>
+</body>
+</html>

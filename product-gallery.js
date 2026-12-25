@@ -1,0 +1,125 @@
+function initializeProductGallery(main, frames) {
+  const gallery = main.querySelector('.gallery');
+  const strip = gallery.querySelector('.thumbnails');
+  const photo = gallery.querySelector('#photo');
+  const photoStage = photo.parentElement;
+  const position = gallery.querySelector('#position');
+  let current = 0;
+  let touchStart;
+
+  const thumbs = frames.map(([file], index) => {
+    const button = document.createElement('button');
+    const thumbnail = document.createElement('img');
+    button.type = 'button';
+    button.className = 'thumb';
+    button.setAttribute('aria-label', 'Фото ' + (index + 1));
+    thumbnail.src = 'images/' + file + '.jpg';
+    thumbnail.alt = '';
+    thumbnail.loading = 'lazy';
+    button.append(thumbnail);
+    button.addEventListener('click', () => show(index));
+    strip.append(button);
+    return button;
+  });
+
+  function show(index) {
+    thumbs[current].removeAttribute('aria-current');
+    current = (index + frames.length) % frames.length;
+    const [file, alt, canMagnify = true] = frames[current];
+    photoStage.classList.toggle('can-magnify', canMagnify);
+    if (!canMagnify) photoStage.classList.remove('is-magnified');
+    const thumb = thumbs[current];
+    photo.src = 'images/' + file + '.jpg';
+    photo.alt = alt;
+    position.textContent = (current + 1) + ' / ' + frames.length;
+    const page = Math.floor(current / 3);
+    thumbs.forEach((item, i) => {
+      item.classList.toggle('off-page', Math.floor(i / 3) !== page);
+    });
+    thumb.setAttribute('aria-current', 'true');
+    if (thumb.offsetLeft < strip.scrollLeft || thumb.offsetLeft + thumb.offsetWidth > strip.scrollLeft + strip.clientWidth) {
+      strip.scrollLeft = thumb.offsetLeft - (strip.clientWidth - thumb.offsetWidth) / 2;
+    }
+  }
+
+  gallery.querySelector('#previous').addEventListener('click', () => show(current - 1));
+  gallery.querySelector('#next').addEventListener('click', () => show(current + 1));
+
+  gallery.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      show(current + (event.key === 'ArrowLeft' ? -1 : 1));
+      if (event.target.classList.contains('thumb')) thumbs[current].focus({ preventScroll: true });
+    }
+  });
+
+  photo.addEventListener('touchstart', (event) => {
+    touchStart = event.touches.length === 1 ? event.touches[0] : undefined;
+  }, { passive: true });
+
+  photo.addEventListener('touchend', (event) => {
+    if (!touchStart) return;
+    const touch = event.changedTouches[0];
+    const horizontal = touch.clientX - touchStart.clientX;
+    const vertical = touch.clientY - touchStart.clientY;
+    touchStart = undefined;
+    if (Math.abs(horizontal) > Math.max(35, Math.abs(vertical) * 1.5)) {
+      show(current + (horizontal < 0 ? 1 : -1));
+    }
+  }, { passive: true });
+
+  photo.addEventListener('touchcancel', () => { touchStart = undefined; }, { passive: true });
+
+  photoStage.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse' || !photoStage.classList.contains('can-magnify')) return;
+    const bounds = photoStage.getBoundingClientRect();
+    photoStage.style.setProperty('--zoom-x', `${(event.clientX - bounds.left) / bounds.width * 100}%`);
+    photoStage.style.setProperty('--zoom-y', `${(event.clientY - bounds.top) / bounds.height * 100}%`);
+    photoStage.classList.add('is-magnified');
+  });
+  photoStage.addEventListener('pointerleave', () => photoStage.classList.remove('is-magnified'));
+  photoStage.addEventListener('pointercancel', () => photoStage.classList.remove('is-magnified'));
+
+  show(0);
+}
+
+function initializeProductPage(main) {
+  const frameData = main.querySelector('.gallery-frames');
+  if (frameData) initializeProductGallery(main, JSON.parse(frameData.textContent));
+
+  const order = main.querySelector('#order');
+  if (order) {
+    order.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const size = new FormData(order).get('size');
+      const chat = new URL(order.action);
+      chat.searchParams.set('text', 'Привет! Хочу купить футболку Arms Deal, размер ' + size + '.');
+      window.location.assign(chat.href);
+    });
+  }
+
+  const promoVideos = main.querySelectorAll('.promo video');
+  if (!promoVideos.length) return;
+
+  const stopPlayback = Array.from(promoVideos, video => {
+    const minimumVisible = Number(video.dataset.playThreshold ?? 0.15);
+    const visibility = new IntersectionObserver(entries => {
+      entries.forEach(({ intersectionRatio }) => {
+        if (intersectionRatio < minimumVisible) {
+          video.pause();
+        } else {
+          video.play().catch(() => {
+            // The player controls remain available if the browser blocks playback.
+          });
+        }
+      });
+    }, { threshold: minimumVisible });
+    visibility.observe(video);
+
+    return () => {
+      visibility.disconnect();
+      video.pause();
+    };
+  });
+  return () => stopPlayback.forEach(stop => stop());
+}

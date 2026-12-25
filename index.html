@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kaito Cami — видеосъёмка и монтаж в Казани</title>
+  <link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/onest-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="product.css">
+  <script src="product-gallery.js" defer></script>
+  <script src="site-nav.js"></script>
+  <script src="brand-motion.js" defer></script>
+</head>
+<body id="top">
+  <div class="site-frame">
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Главная навигация">
+      <a class="brand-link" href="https://t.me/warehouseowner" aria-label="Kaito Cami в Telegram"><img class="brand-mark" src="images/logo-green-k.png" width="56" height="56" alt="Kaito Cami"></a>
+      <a href="./" aria-current="page">главная</a>
+      <a href="merch.html">мерч</a>
+      <a href="portfolio.html">портфолио</a>
+    </nav>
+  </header>
+  <main aria-labelledby="home-title">
+    <div class="home-first-screen">
+      <div class="home">
+        <div class="home-intro">
+          <h1 id="home-title"><span>Привет, я</span> kaitocami!</h1>
+          <p>Снимаю и&nbsp;монтирую видео для&nbsp;брендов, компаний и&nbsp;блогов в&nbsp;Казани. Работаю соло и&nbsp;могу взять на&nbsp;себя весь творческий процесс&nbsp;— от&nbsp;поиска идеи и&nbsp;разработки концепции до&nbsp;написания сценария, съёмки и&nbsp;монтажа.</p>
+          <p>Люблю нестандартные идеи и&nbsp;интересные визуальные решения. Буду рад создать что-то классное вместе с&nbsp;вами!</p>
+          <div class="home-actions">
+            <a class="buy buy-link home-contact" href="https://t.me/kaitocami">Связаться</a>
+            <a class="home-work-link" href="portfolio.html">Мои работы <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="promo home-promo">
+          <video autoplay loop muted playsinline disablepictureinpicture disableremoteplayback preload="metadata" width="1440" height="1080" poster="video/home-video-poster.jpg" aria-label="Видео Kaito Cami">
+            <source src="video/home-video.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+      <div class="logo-ribbon" aria-hidden="true"></div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <a href="https://t.me/warehouseowner" target="_blank" rel="noopener noreferrer">Telegram</a>
+    <a href="https://www.youtube.com/@kaitocami" target="_blank" rel="noopener noreferrer">YouTube</a>
+    <a href="https://www.instagram.com/kaitocami/" target="_blank" rel="noopener noreferrer">Instagram</a>
+  </footer>
+  </div>
+  <script>
+    const preview = document.querySelector('.home-promo');
+    function fitPreview() {
+      preview.style.removeProperty('--video-fit');
+      if (!matchMedia('(max-width: 800px) and (orientation: portrait)').matches) return;
+      const overflow = document.body.offsetHeight - innerHeight;
+      if (overflow > 0) {
+        preview.style.setProperty('--video-fit', Math.max(80, preview.offsetHeight - overflow - 2) * 4 / 3 + 'px');
+      }
+    }
+    fitPreview();
+    window.addEventListener('resize', () => requestAnimationFrame(fitPreview));
+    document.fonts.ready.then(fitPreview);
+  </script>
+</body>
+</html>
