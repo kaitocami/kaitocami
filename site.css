@@ -371,7 +371,7 @@ body::before {
   .home-intro { gap: 8px; }
   .home h1 { font-size: clamp(32px, 9vw, 44px); }
   .home p { font-size: clamp(13px, 1.8svh, 16px); line-height: 1.4; }
-  .home .home-promo { width: min(100%, var(--video-fit, 100%)); margin-inline: auto; }
+  .home .home-promo { width: 100%; margin-inline: auto; }
   body:has(.home-first-screen) .site-footer { min-height: 44px; }
 }
 @media (max-height: 700px) and (max-width: 800px) {
@@ -469,7 +469,7 @@ body::before {
   .home h1 span { display: block; font-size: .43em; }
   .home p { font-size: clamp(12px, min(4.1vw, 1.86svh), 18px); line-height: 1.38; }
   .home-actions { gap: clamp(12px, 5vw, 24px); }
-  .home .home-promo { width: min(100%, var(--video-fit, 100%)); }
+
 }
 @media (max-width: 800px) and (orientation: portrait) and (max-height: 620px) {
   .home-first-screen { --space: 5px; padding-top: 8px; }

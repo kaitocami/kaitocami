@@ -51,19 +51,5 @@
     <a href="https://www.instagram.com/kaitocami/" target="_blank" rel="noopener noreferrer">Instagram</a>
   </footer>
   </div>
-  <script>
-    const preview = document.querySelector('.home-promo');
-    function fitPreview() {
-      preview.style.removeProperty('--video-fit');
-      if (!matchMedia('(max-width: 800px) and (orientation: portrait)').matches) return;
-      const overflow = document.body.offsetHeight - innerHeight;
-      if (overflow > 0) {
-        preview.style.setProperty('--video-fit', Math.max(80, preview.offsetHeight - overflow - 2) * 4 / 3 + 'px');
-      }
-    }
-    fitPreview();
-    window.addEventListener('resize', () => requestAnimationFrame(fitPreview));
-    document.fonts.ready.then(fitPreview);
-  </script>
 </body>
 </html>
