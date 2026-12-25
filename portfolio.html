@@ -40,7 +40,7 @@
     <h2 class="portfolio-films">Видеоработы</h2>
     <ul class="catalog-grid">
       <li class="catalog-item portfolio-item">
-        <a href="mood-video.html">
+        <a href="mood-video.html" data-film="arms-deal" data-width="1920" data-height="1080" data-title="mood video — Kaito Cami">
           <div class="portfolio-cover">
             <img loading="lazy" decoding="async" src="video/portfolio-mood-poster-thumb.webp" alt="" width="360" height="203">
           </div>
@@ -49,7 +49,7 @@
         </a>
       </li>
       <li class="catalog-item portfolio-item">
-        <a href="hostage.html">
+        <a href="hostage.html" data-film="hostage" data-width="1440" data-height="1080" data-title="hostage — Kaito Cami">
           <div class="portfolio-cover">
             <img loading="lazy" decoding="async" src="video/hostage-poster-thumb.webp" alt="" width="360" height="203">
           </div>
@@ -58,7 +58,7 @@
         </a>
       </li>
       <li class="catalog-item portfolio-item">
-        <a href="city.html">
+        <a href="city.html" data-film="city" data-width="1440" data-height="1080" data-title="city — Kaito Cami">
           <div class="portfolio-cover">
             <img loading="lazy" decoding="async" src="video/city-portfolio-thumb.webp" alt="" width="360" height="203">
           </div>
@@ -67,7 +67,7 @@
         </a>
       </li>
       <li class="catalog-item portfolio-item">
-        <a href="golf-club.html">
+        <a href="golf-club.html" data-film="golf-club" data-width="1440" data-height="1080" data-title="golf club — Kaito Cami">
           <div class="portfolio-cover">
             <img loading="lazy" decoding="async" src="video/golf-club-portfolio-thumb.webp" alt="" width="360" height="203">
           </div>
@@ -76,7 +76,7 @@
         </a>
       </li>
       <li class="catalog-item portfolio-item">
-        <a href="untitled.html">
+        <a href="untitled.html" data-film="untitled" data-width="1920" data-height="1080" data-title="untitled — Kaito Cami">
           <div class="portfolio-cover">
             <img loading="lazy" decoding="async" src="video/untitled-poster-thumb.webp" alt="" width="360" height="203">
           </div>
@@ -85,7 +85,7 @@
         </a>
       </li>
       <li class="catalog-item portfolio-item">
-        <a href="nostalgia.html">
+        <a href="nostalgia.html" data-film="nostalgia" data-width="1920" data-height="1920" data-title="nostalgia — Kaito Cami">
           <div class="portfolio-cover">
             <img loading="lazy" decoding="async" src="video/portfolio-nostalgia-poster-thumb.webp" alt="" width="360" height="203">
           </div>
@@ -94,6 +94,16 @@
         </a>
       </li>
     </ul>
+    <template id="film-page">
+    <main class="portfolio" aria-labelledby="portfolio-title">
+    <a class="portfolio-back" href="portfolio.html">← Портфолио</a>
+    <h1 id="portfolio-title"></h1>
+    <div class="promo portfolio-player">
+      <video controls playsinline preload="none" width="1440" height="1080" style="aspect-ratio: 4 / 3" aria-labelledby="portfolio-title">
+                      </video>
+    </div>
+  </main>
+    </template>
   </main>
   <footer class="site-footer">
     <a href="https://t.me/warehouseowner" target="_blank" rel="noopener noreferrer">Telegram</a>

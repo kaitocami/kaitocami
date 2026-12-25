@@ -20,6 +20,40 @@ function initializeSite() {
   let animation;
 
 
+  // Keep an inert copy for returning to the grid without a network round trip.
+  let portfolio;
+  function rememberPortfolio() {
+    const template = main.querySelector('#film-page');
+    if (!template) return;
+    portfolio = {
+      grid: main.cloneNode(true),
+      title: document.title,
+      links: menuLinks.map(link => link.cloneNode(false)),
+      films: new Map([...main.querySelectorAll('a[data-film]')].map(a => [new URL(a.href).pathname, a]))
+    };
+  }
+  rememberPortfolio();
+
+  function buildFilm(link) {
+    const page = portfolio.grid.querySelector('#film-page').content.querySelector('main').cloneNode(true);
+    const video = page.querySelector('video');
+    const { film, width, height } = link.dataset;
+    page.querySelector('h1').textContent = link.querySelector('h3').textContent;
+    video.width = Number(width);
+    video.height = Number(height);
+    video.style.aspectRatio = width + ' / ' + height;
+    if (width === height) video.parentElement.classList.add('portfolio-player-square');
+    video.poster = link.querySelector('img').src;
+    for (const suffix of ['-mobile', '']) {
+      const source = document.createElement('source');
+      if (suffix) source.media = '(max-width: 800px), (max-height: 540px)';
+      source.src = 'video/' + film + suffix + '.mp4';
+      source.type = 'video/mp4';
+      video.append(source);
+    }
+    return page;
+  }
+
   let stopPagePlayback = initializeProductPage(main);
   if (!['http:', 'https:'].includes(location.protocol)) return;
   history.scrollRestoration = 'manual';
@@ -73,7 +107,13 @@ function initializeSite() {
       let destination;
       let nextMain;
       let nextLinks;
-      if (!samePage) {
+      const film = portfolio?.films.get(url.pathname);
+      const grid = portfolio && url.pathname === new URL('portfolio.html', directory).pathname;
+      if (!samePage && (film || grid)) {
+        nextMain = film ? buildFilm(film) : portfolio.grid;
+        nextLinks = portfolio.links;
+        destination = { title: film ? film.dataset.title : portfolio.title };
+      } else if (!samePage) {
         const response = await fetch(url.href, { signal: request.signal });
         if (!response.ok || response.redirected) throw new Error('Section unavailable');
         destination = new DOMParser().parseFromString(await response.text(), 'text/html');
@@ -89,7 +129,7 @@ function initializeSite() {
       animation?.cancel();
       if (!reducedMotion.matches) {
         animation = main.animate([{ opacity }, { opacity: 0 }], {
-          duration: 180, easing: 'ease-in', fill: 'forwards'
+          duration: film || grid ? 65 : 180, easing: 'ease-in', fill: 'forwards'
         });
         await animation.finished;
       }
@@ -109,6 +149,7 @@ function initializeSite() {
         document.title = destination.title;
         updateMenu(nextLinks);
         displayedPage = url;
+        rememberPortfolio();
         stopPagePlayback = initializeProductPage(main);
         if (restoreFocus) {
           main.tabIndex = -1;
@@ -120,7 +161,7 @@ function initializeSite() {
       animation?.cancel();
       if (!reducedMotion.matches) {
         animation = main.animate([{ opacity: 0 }, { opacity: 1 }], {
-          duration: 250, easing: 'ease-out'
+          duration: film || grid ? 135 : 250, easing: 'ease-out'
         });
       }
     } catch {

@@ -128,3 +128,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .start-video:hover { scale: 1.06; background-color: white; }
 }
 .inline-player video:not([controls]) { object-fit: cover; object-position: center; }
+.start-video:disabled::before {
+  clip-path: none;
+  background: transparent;
+  margin: 0;
+  width: 40%;
+  height: 40%;
+  border: 2px solid #151515;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: player-loading .8s linear infinite;
+}
+@keyframes player-loading { to { transform: rotate(360deg); } }

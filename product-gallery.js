@@ -127,16 +127,18 @@ function initializeProductPage(main) {
     video.replaceWith(player);
     player.append(video, button);
     video.controls = false;
-    video.addEventListener('play', () => {
+    video.addEventListener('playing', () => {
       video.controls = true;
       button.remove();
     });
     video.addEventListener('ended', () => {
       video.controls = false;
       video.load();
+      button.disabled = false;
       player.append(button);
     });
     button.addEventListener('click', () => {
+      button.disabled = true;
       video.play().catch(() => {
         video.controls = true;
         button.remove();
